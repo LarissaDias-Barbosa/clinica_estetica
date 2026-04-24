@@ -20,7 +20,7 @@ public class PacientesTest {
     @Test
     public void deveRetornarTrueQuandoPacienteForMaiorDeIdade(){
         Documento doc = new Documento("123.456.789-89");
-        Paciente paciente = new Paciente("Maria", doc, LocalDate.parse("2000-10-05"));
+        Paciente paciente = new Paciente("Maria", LocalDate.parse("2000-10-05"), doc, 1.75);
 
         assertTrue(paciente.MaiorDeIdade());
     }

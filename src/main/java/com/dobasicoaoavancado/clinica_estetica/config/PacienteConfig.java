@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Bean;
 public class PacienteConfig {
 
     @Bean
-    public void CadastrarPaciente(RepositorioDePaciente repositorioDePaciente){
+    public cadastrarPaciente(RepositorioDePaciente repositorioDePaciente){
         return new CadastrarPaciente(repositorioDePaciente);
     }
 }

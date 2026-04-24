@@ -13,12 +13,9 @@ public class CadastrarPaciente {
         this.repositorio = repositorio;
     }
 
-    public void CadastrarPaciente(Paciente paciente){
-        if(!paciente.MaiorDeIdade()){
-            throw new IllegalArgumentException("Paciente é menor de idade");
-        }
-
-        repositorio.save(paciente);
+    public Paciente cadastrarPaciente(Paciente paciente){
+        paciente.validarCadastro();
+        return repositorio.cadastrarPaciente(paciente);
     }
 
 
