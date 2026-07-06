@@ -1,21 +1,29 @@
-package com.dobasicoaoavancado.clinica_estetica.domain.entitie.paciente;
+package com.dobasicoaoavancado.clinica_estetica.domain.entitie;
 
 
 import com.dobasicoaoavancado.clinica_estetica.domain.Documento;
 import com.dobasicoaoavancado.clinica_estetica.domain.entitie.exceptions.PacienteMenorDeIdadeException;
-import com.dobasicoaoavancado.clinica_estetica.domain.entitie.exceptions.PacientePossuiConsultaMarcadaException;
+import com.dobasicoaoavancado.clinica_estetica.domain.entitie.exceptions.PacienteNaoPossuiConsultaMarcadaException;
 
 import java.time.LocalDate;
 import java.time.Period;
 
 public class Paciente {
 
+    private Long id;
     private String nome;
     private LocalDate Nascimento;
     private Documento documento;
-    private double altura;
+    private boolean consulta;
 
-    public Paciente(String nome, LocalDate Nascimento, Documento documento, double altura) {
+    public Paciente(String nome, LocalDate Nascimento, Documento documento){
+        this.nome = nome;
+        this.Nascimento = Nascimento;
+        this.documento = documento;
+    }
+
+    public Paciente(Long id,String nome, LocalDate Nascimento, Documento documento) {
+        this.id = id;
         this.nome = nome;
         this.Nascimento = Nascimento;
         this.documento = documento;
@@ -25,8 +33,20 @@ public class Paciente {
         return Period.between(this.Nascimento, LocalDate.now()).getYears();
     }
 
-    public boolean PodeAgendar(){
-        return MaiorDeIdade();
+    public boolean possuiConsultaMarcada(){
+        return consulta;
+    }
+
+    public void marcarConsulta(){
+        this.consulta = true;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getNome() {
@@ -53,35 +73,16 @@ public class Paciente {
         this.documento = documento;
     }
 
-    public double getAltura() {
-        return altura;
-    }
-
-    public boolean MaiorDeIdade(){
+    public boolean maiorDeIdade(){
         return getIdade() >= 18;
     }
 
-    public boolean possuiConsultaMarcada;
-
     public void validarAgendamento(){
-        if(!MaiorDeIdade()){
-            throw new PacienteMenorDeIdadeException();
+        if(!maiorDeIdade()){
+            throw new PacienteMenorDeIdadeException("Não poderá marcar consulta, paciente menor de 18 anos");
         }
 
-        if(possuiConsultaMarcada){
-            throw new PacientePossuiConsultaMarcadaException();
-        }
     }
 
-    public void validarCadastro(){
-        if(!MaiorDeIdade()){
-            throw new PacienteMenorDeIdadeException();
-        }
-    }
-
-
-    public void setAltura(double altura) {
-        this.altura = altura;
-    }
 
 }

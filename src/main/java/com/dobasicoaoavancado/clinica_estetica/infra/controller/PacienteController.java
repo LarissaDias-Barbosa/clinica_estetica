@@ -2,11 +2,17 @@ package com.dobasicoaoavancado.clinica_estetica.infra.controller;
 
 import com.dobasicoaoavancado.clinica_estetica.application.usecases.AgendarPaciente;
 import com.dobasicoaoavancado.clinica_estetica.application.usecases.CadastrarPaciente;
-import com.dobasicoaoavancado.clinica_estetica.domain.entitie.paciente.Paciente;
+import com.dobasicoaoavancado.clinica_estetica.application.usecases.ListarPacienteAgendado;
+import com.dobasicoaoavancado.clinica_estetica.domain.Documento;
+import com.dobasicoaoavancado.clinica_estetica.domain.Paginacao;
+import com.dobasicoaoavancado.clinica_estetica.domain.entitie.Paciente;
+import com.dobasicoaoavancado.clinica_estetica.infra.dto.ConsultaPacienteResponse;
 import com.dobasicoaoavancado.clinica_estetica.infra.dto.PacienteRequest;
 import com.dobasicoaoavancado.clinica_estetica.infra.dto.PacienteResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/paciente")
@@ -14,24 +20,58 @@ public class PacienteController {
 
     private final AgendarPaciente agendarPaciente;
     private final CadastrarPaciente cadastrarPaciente;
+    private final ListarPacienteAgendado pacienteAgendado;
 
-    public PacienteController(AgendarPaciente agendarPaciente, CadastrarPaciente cadastrarPaciente) {
+
+    public PacienteController(AgendarPaciente agendarPaciente, CadastrarPaciente cadastrarPaciente, ListarPacienteAgendado pacienteAgendado) {
         this.agendarPaciente = agendarPaciente;
         this.cadastrarPaciente = cadastrarPaciente;
+        this.pacienteAgendado = pacienteAgendado;
     }
 
 
-    @PostMapping("/{id}")
+    @PostMapping
     public ResponseEntity<PacienteResponse> cadastrarPaciente(@RequestBody PacienteRequest dto){
-        PacienteResponse salvo = cadastrarPaciente(new Paciente(dto.nome(), dto.nascimento()));
-        return new PacienteResponse(salvo.getNome(), salvo.getNascimento());
+        var paciente = new Paciente(dto.nome(), dto.nascimento(), dto.documento());
+        var salvo = cadastrarPaciente.cadastrarPaciente(paciente);
+
+        var response = new PacienteResponse(salvo.getId(), salvo.getNome(), salvo.getNascimento(), salvo.getDocumento());
+        return ResponseEntity.ok(response);
     }
 
-    @GetMapping
-    public PacienteResponse detalhar(@PathVariable Long id){
-        var paciente = repository.getReferenceById(id);
-        return new PacienteResponse(paciente);
+    @PostMapping("id/paciente")
+    public ResponseEntity<ConsultaPacienteResponse> agendarPaciente(@RequestBody Documento documento){
+
+        Paciente paciente  = agendarPaciente.agendarPaciente(documento);
+
+        PacienteResponse pacienteResponse = new PacienteResponse(
+                  paciente.getId(),
+                  paciente.getNome(),
+                  paciente.getNascimento(),
+                  paciente.getDocumento()
+                );
+
+        return ResponseEntity.ok(pacienteResponse);
     }
 
 
+    @GetMapping("/agendados")
+    public ResponseEntity<List<PacienteResponse>> listarPacienteAgendado() {
+
+        Paginacao paginacao = new Paginacao(0, 10);
+
+        List<Paciente> pacientes = pacienteAgendado.executar(paginacao);
+
+        List<PacienteResponse> response = pacientes.stream()
+                .map(p -> new PacienteResponse(
+                        p.getId(),
+                        p.getNome(),
+                        p.getNascimento(),
+                        p.getDocumento()))
+                .toList();
+
+       return ResponseEntity.ok(response);
+    }
+
+    // Voltar para refatorar amanhâ
 }

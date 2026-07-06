@@ -1,7 +1,7 @@
 package com.dobasicoaoavancado.clinica_estetica.domain.entitie.exceptions;
 
-public class PacientePossuiConsultaMarcadaException extends RuntimeException {
-    public PacientePossuiConsultaMarcadaException(String message) {
+public class PacienteNaoPossuiConsultaMarcadaException extends RuntimeException {
+    public PacienteNaoPossuiConsultaMarcadaException(String message) {
         super(message);
     }
 }

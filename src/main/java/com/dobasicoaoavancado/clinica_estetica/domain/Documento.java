@@ -1,5 +1,8 @@
 package com.dobasicoaoavancado.clinica_estetica.domain;
 
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
+
 public class Documento {
     private final String valor;
 
@@ -17,4 +20,5 @@ public class Documento {
     public String getValor() {
         return valor;
     }
+
 }

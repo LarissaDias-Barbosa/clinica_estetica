@@ -14,6 +14,6 @@ public class Paginacao {
     }
 
     public int getTamanho(){
-        return pagina;
+        return tamanho;
     }
 }

@@ -1,7 +1,7 @@
 package com.dobasicoaoavancado.clinica_estetica.application.usecases;
 
 import com.dobasicoaoavancado.clinica_estetica.application.gateways.RepositorioDePaciente;
-import com.dobasicoaoavancado.clinica_estetica.domain.entitie.paciente.Paciente;
+import com.dobasicoaoavancado.clinica_estetica.domain.entitie.Paciente;
 
 
 public class CadastrarPaciente {
@@ -13,10 +13,14 @@ public class CadastrarPaciente {
         this.repositorio = repositorio;
     }
 
-    public Paciente cadastrarPaciente(Paciente paciente){
-        paciente.validarCadastro();
+    public Paciente cadastrarPaciente(Paciente paciente) {
+        if (paciente == null) {
+            throw new RuntimeException("paciente, não pode ser nulo");
+        }
+
         return repositorio.cadastrarPaciente(paciente);
     }
 
+  //VOLTAR PARA REVISAR AMANHÂ
 
 }

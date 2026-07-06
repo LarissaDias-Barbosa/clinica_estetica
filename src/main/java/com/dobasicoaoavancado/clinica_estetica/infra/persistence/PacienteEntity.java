@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 
 @Entity
-@Table(name= "Paciente")
+@Table(name= "paciente")
 public class PacienteEntity {
 
     @Id
@@ -15,13 +15,12 @@ public class PacienteEntity {
     private String nome;
     private LocalDate nascimento;
     private Documento documento;
-    private double altura;
 
-    public PacienteEntity(String nome, LocalDate nascimento, Documento documento, double altura) {
+    public PacienteEntity(Long id, String nome, LocalDate nascimento, Documento documento) {
+        this.id = id;
         this.nome = nome;
         this.nascimento = nascimento;
         this.documento = documento;
-        this.altura = altura;
     }
     public Long getId() {
         return id;
@@ -55,14 +54,6 @@ public class PacienteEntity {
         this.documento = documento;
     }
 
-    public double getAltura() {
-        return altura;
-    }
-
-    public void setAltura(double altura) {
-        this.altura = altura;
-    }
-
     @Override
     public String toString() {
         return "PacienteEntity{" +
@@ -70,7 +61,6 @@ public class PacienteEntity {
                 ", nome='" + nome + '\'' +
                 ", dataNascimento=" + nascimento +
                 ", documento=" + documento +
-                ", altura=" + altura +
                 '}';
     }
 }

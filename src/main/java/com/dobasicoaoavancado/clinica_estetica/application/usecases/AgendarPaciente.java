@@ -1,7 +1,11 @@
 package com.dobasicoaoavancado.clinica_estetica.application.usecases;
 
 import com.dobasicoaoavancado.clinica_estetica.application.gateways.RepositorioDePaciente;
-import com.dobasicoaoavancado.clinica_estetica.domain.entitie.paciente.Paciente;
+import com.dobasicoaoavancado.clinica_estetica.domain.Documento;
+import com.dobasicoaoavancado.clinica_estetica.domain.entitie.Paciente;
+
+import java.util.Optional;
+
 
 public class AgendarPaciente {
 
@@ -11,9 +15,13 @@ public class AgendarPaciente {
         this.repositorio = repositorio;
     }
 
-    public Paciente AgendarPaciente(Paciente paciente){
-        if(paciente == null){
-            throw new IllegalArgumentException("Paciente, não pode ser nulo");
+    public Paciente agendarPaciente(Documento documento){
+
+        Paciente paciente = repositorio.buscarPorDocumento(documento)
+                .orElseThrow(() -> new IllegalArgumentException("Paciente não encontrado"));
+
+        if(paciente.possuiConsultaMarcada()){
+            throw new IllegalArgumentException("Paciente, já possui uma consulta agendada");
         }
 
         paciente.validarAgendamento();
@@ -21,8 +29,8 @@ public class AgendarPaciente {
         return repositorio.agendarPaciente(paciente);
     }
 
-    public Paciente agendarPaciente(Paciente paciente){
-        paciente.validarAgendamento();
-        return repositorio.agendarPaciente(paciente);
-    }
+    //PRECISO TERMINAR ESTE PROJETO FUNCIONANDO
+    //PROJETO SAFEPAS PRECISO CONTRIBUIR , E TERMINAR OUTROS DOIS PROJETOS QUE ESTÃO PARADOS
+    //abrigo de animais , e microsserviços 
+
 }
