@@ -2,7 +2,7 @@ package com.dobasicoaoavancado.clinica_estetica.infra.gateways;
 
 import com.dobasicoaoavancado.clinica_estetica.application.gateways.RepositorioDePaciente;
 import com.dobasicoaoavancado.clinica_estetica.domain.Paginacao;
-import com.dobasicoaoavancado.clinica_estetica.domain.entitie.paciente.Paciente;
+import com.dobasicoaoavancado.clinica_estetica.domain.entitie.Paciente;
 import com.dobasicoaoavancado.clinica_estetica.infra.persistence.PacienteEntity;
 import com.dobasicoaoavancado.clinica_estetica.infra.persistence.PacienteRepository;
 import org.springframework.data.domain.PageRequest;
@@ -10,8 +10,6 @@ import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.stream.Collectors;
-
-import static java.util.stream.Collectors.toList;
 
 public class RepositorioDeUsuarioJpa implements RepositorioDePaciente {
 
