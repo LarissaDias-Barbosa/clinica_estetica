@@ -31,10 +31,7 @@ public class RepositorioDePacienteJpa implements RepositorioDePaciente {
         return pacienteMapper.toDomain(salvo);
     }
 
-    @Override
-    public Paciente buscarPorId(Long id) {
-        return null;
-    }
+
 
     @Override
     public Paciente agendarPaciente(Paciente paciente) {

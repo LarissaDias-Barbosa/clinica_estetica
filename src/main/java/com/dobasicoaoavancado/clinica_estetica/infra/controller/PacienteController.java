@@ -6,6 +6,7 @@ import com.dobasicoaoavancado.clinica_estetica.application.usecases.ListarPacien
 import com.dobasicoaoavancado.clinica_estetica.domain.Documento;
 import com.dobasicoaoavancado.clinica_estetica.domain.Paginacao;
 import com.dobasicoaoavancado.clinica_estetica.domain.entitie.Paciente;
+import com.dobasicoaoavancado.clinica_estetica.infra.dto.ConsultaPacienteRequest;
 import com.dobasicoaoavancado.clinica_estetica.infra.dto.ConsultaPacienteResponse;
 import com.dobasicoaoavancado.clinica_estetica.infra.dto.PacienteRequest;
 import com.dobasicoaoavancado.clinica_estetica.infra.dto.PacienteResponse;
@@ -39,19 +40,19 @@ public class PacienteController {
         return ResponseEntity.ok(response);
     }
 
-    @PostMapping("id/paciente")
-    public ResponseEntity<ConsultaPacienteResponse> agendarPaciente(@RequestBody Documento documento){
+    @PostMapping("/consulta/agendamentos")
+    public ResponseEntity<ConsultaPacienteResponse> agendarPaciente(@RequestBody ConsultaPacienteRequest request){
 
-        Paciente paciente  = agendarPaciente.agendarPaciente(documento);
+        Paciente paciente  = agendarPaciente.agendarPaciente(request.documento());
 
-        PacienteResponse pacienteResponse = new PacienteResponse(
+        ConsultaPacienteResponse response = new ConsultaPacienteResponse(
                   paciente.getId(),
                   paciente.getNome(),
                   paciente.getNascimento(),
                   paciente.getDocumento()
                 );
 
-        return ResponseEntity.ok(pacienteResponse);
+        return ResponseEntity.ok(response);
     }
 
 

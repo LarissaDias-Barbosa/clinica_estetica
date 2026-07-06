@@ -2,7 +2,14 @@ package com.dobasicoaoavancado.clinica_estetica.infra.dto;
 
 import com.dobasicoaoavancado.clinica_estetica.domain.Documento;
 
-public class ConsultaPacienteResponse {
+import java.time.LocalDate;
 
-    public Documento documento;
+public record ConsultaPacienteResponse(
+        Long id,
+        String nome,
+        LocalDate nascimento,
+        Documento documento
+) {
+
+
 }
