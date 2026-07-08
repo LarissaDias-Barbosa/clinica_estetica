@@ -26,6 +26,7 @@ Consultas
 
 🏗️ Arquitetura
 
+*//
 src 
 ├── application │ 
 ├── usecases │ 
@@ -43,6 +44,7 @@ src
 
 └── repository │ 
 └── main
+//*
 
 CADA CAMADA NA CLEAN ARCHITECTURE, POSSUI UMA RESPONSABILIDADE, COMO :
 
